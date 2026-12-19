@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.venv*/
+*.pyc
+*.avi
+*.mp4
+*.onnx
+*.pt
+*.weights
+models/
+local_data/
+demo/
+results/local*.json

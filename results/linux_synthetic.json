@@ -1,0 +1,1331 @@
+{
+  "benchmark": "synthetic color detector (not YOLO); one CPU OpenCV thread",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "not reported by platform",
+  "numpy": "2.3.5",
+  "opencv": "4.11.0",
+  "scipy": "1.17.0",
+  "rows": [
+    {
+      "scenario": "clear",
+      "input_width": 160,
+      "tracker": "high_only",
+      "detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 300,
+        "fp": 0,
+        "fn": 0,
+        "map50": 1.0,
+        "map50_95": 0.9,
+        "per_class": {
+          "car": {
+            "ap50": 1.0,
+            "ap50_95": 0.9,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 0.9,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 300,
+        "misses": 0,
+        "false_positives": 0,
+        "id_switches": 0,
+        "mota": 1.0,
+        "matched_idf1_proxy": 1.0,
+        "identity_matches": 300
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 0,
+      "detector_timing": {
+        "median_ms": 0.29442299955917406,
+        "p95_ms": 0.3316692002044874,
+        "fps": 3335.984440427269
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.03033500024685054,
+        "p95_ms": 0.05688985052074712,
+        "fps": 29755.78529352836
+      }
+    },
+    {
+      "scenario": "clear",
+      "input_width": 160,
+      "tracker": "two_stage",
+      "detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 300,
+        "fp": 0,
+        "fn": 0,
+        "map50": 1.0,
+        "map50_95": 0.9,
+        "per_class": {
+          "car": {
+            "ap50": 1.0,
+            "ap50_95": 0.9,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 0.9,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 300,
+        "misses": 0,
+        "false_positives": 0,
+        "id_switches": 0,
+        "mota": 1.0,
+        "matched_idf1_proxy": 1.0,
+        "identity_matches": 300
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 0,
+      "detector_timing": {
+        "median_ms": 0.29442299955917406,
+        "p95_ms": 0.3316692002044874,
+        "fps": 3335.984440427269
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.030666000384371728,
+        "p95_ms": 0.037499650125027956,
+        "fps": 30531.07893838134
+      }
+    },
+    {
+      "scenario": "clear",
+      "input_width": 320,
+      "tracker": "high_only",
+      "detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 300,
+        "fp": 0,
+        "fn": 0,
+        "map50": 1.0,
+        "map50_95": 0.9626237623762377,
+        "per_class": {
+          "car": {
+            "ap50": 1.0,
+            "ap50_95": 0.9252475247524753,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 300,
+        "misses": 0,
+        "false_positives": 0,
+        "id_switches": 0,
+        "mota": 1.0,
+        "matched_idf1_proxy": 1.0,
+        "identity_matches": 300
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 0,
+      "detector_timing": {
+        "median_ms": 0.7143149996409193,
+        "p95_ms": 0.7533310004419036,
+        "fps": 1396.8052437736885
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.030365499696927145,
+        "p95_ms": 0.03491965003377115,
+        "fps": 31785.46590548962
+      }
+    },
+    {
+      "scenario": "clear",
+      "input_width": 320,
+      "tracker": "two_stage",
+      "detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 300,
+        "fp": 0,
+        "fn": 0,
+        "map50": 1.0,
+        "map50_95": 0.9626237623762377,
+        "per_class": {
+          "car": {
+            "ap50": 1.0,
+            "ap50_95": 0.9252475247524753,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 300,
+        "misses": 0,
+        "false_positives": 0,
+        "id_switches": 0,
+        "mota": 1.0,
+        "matched_idf1_proxy": 1.0,
+        "identity_matches": 300
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 0,
+      "detector_timing": {
+        "median_ms": 0.7143149996409193,
+        "p95_ms": 0.7533310004419036,
+        "fps": 1396.8052437736885
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.03064599968638504,
+        "p95_ms": 0.03583790039556331,
+        "fps": 31577.12916254627
+      }
+    },
+    {
+      "scenario": "clear",
+      "input_width": 640,
+      "tracker": "high_only",
+      "detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 300,
+        "fp": 0,
+        "fn": 0,
+        "map50": 1.0,
+        "map50_95": 1.0,
+        "per_class": {
+          "car": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 300,
+        "misses": 0,
+        "false_positives": 0,
+        "id_switches": 0,
+        "mota": 1.0,
+        "matched_idf1_proxy": 1.0,
+        "identity_matches": 300
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 0,
+      "detector_timing": {
+        "median_ms": 2.68084050003381,
+        "p95_ms": 2.770453149878449,
+        "fps": 372.58716603772336
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.030561000130546745,
+        "p95_ms": 0.04303234936742227,
+        "fps": 31572.473348233467
+      }
+    },
+    {
+      "scenario": "clear",
+      "input_width": 640,
+      "tracker": "two_stage",
+      "detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 300,
+        "fp": 0,
+        "fn": 0,
+        "map50": 1.0,
+        "map50_95": 1.0,
+        "per_class": {
+          "car": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 300,
+        "misses": 0,
+        "false_positives": 0,
+        "id_switches": 0,
+        "mota": 1.0,
+        "matched_idf1_proxy": 1.0,
+        "identity_matches": 300
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 0,
+      "detector_timing": {
+        "median_ms": 2.68084050003381,
+        "p95_ms": 2.770453149878449,
+        "fps": 372.58716603772336
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.03111199976046919,
+        "p95_ms": 0.04635209979824139,
+        "fps": 30889.63384403283
+      }
+    },
+    {
+      "scenario": "low_light",
+      "input_width": 160,
+      "tracker": "high_only",
+      "detection": {
+        "precision": 1.0,
+        "recall": 0.69,
+        "tp": 207,
+        "fp": 0,
+        "fn": 93,
+        "map50": 1.0,
+        "map50_95": 0.9,
+        "per_class": {
+          "car": {
+            "ap50": 1.0,
+            "ap50_95": 0.9,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 0.9,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 207,
+        "misses": 93,
+        "false_positives": 0,
+        "id_switches": 3,
+        "mota": 0.6799999999999999,
+        "matched_idf1_proxy": 0.41420118343195267,
+        "identity_matches": 105
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 0,
+        "right": 1
+      },
+      "count_absolute_error": 2,
+      "detector_timing": {
+        "median_ms": 0.27407199968365603,
+        "p95_ms": 0.3123450503608183,
+        "fps": 3552.732570166721
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.030370999866136117,
+        "p95_ms": 0.03391654950064549,
+        "fps": 44221.64600609778
+      }
+    },
+    {
+      "scenario": "low_light",
+      "input_width": 160,
+      "tracker": "two_stage",
+      "detection": {
+        "precision": 1.0,
+        "recall": 0.69,
+        "tp": 207,
+        "fp": 0,
+        "fn": 93,
+        "map50": 1.0,
+        "map50_95": 0.9,
+        "per_class": {
+          "car": {
+            "ap50": 1.0,
+            "ap50_95": 0.9,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 0.9,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 300,
+        "misses": 0,
+        "false_positives": 0,
+        "id_switches": 0,
+        "mota": 1.0,
+        "matched_idf1_proxy": 1.0,
+        "identity_matches": 300
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 0,
+      "detector_timing": {
+        "median_ms": 0.27407199968365603,
+        "p95_ms": 0.3123450503608183,
+        "fps": 3552.732570166721
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.03128749995084945,
+        "p95_ms": 0.04622614978870842,
+        "fps": 28870.34389987336
+      }
+    },
+    {
+      "scenario": "low_light",
+      "input_width": 320,
+      "tracker": "high_only",
+      "detection": {
+        "precision": 1.0,
+        "recall": 0.69,
+        "tp": 207,
+        "fp": 0,
+        "fn": 93,
+        "map50": 1.0,
+        "map50_95": 0.9626237623762377,
+        "per_class": {
+          "car": {
+            "ap50": 1.0,
+            "ap50_95": 0.9252475247524753,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 207,
+        "misses": 93,
+        "false_positives": 0,
+        "id_switches": 3,
+        "mota": 0.6799999999999999,
+        "matched_idf1_proxy": 0.41420118343195267,
+        "identity_matches": 105
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 0,
+        "right": 1
+      },
+      "count_absolute_error": 2,
+      "detector_timing": {
+        "median_ms": 0.7440860003953276,
+        "p95_ms": 0.8269757000562095,
+        "fps": 1322.6710002743962
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.03028599985555047,
+        "p95_ms": 0.032982549601001665,
+        "fps": 44434.392431832945
+      }
+    },
+    {
+      "scenario": "low_light",
+      "input_width": 320,
+      "tracker": "two_stage",
+      "detection": {
+        "precision": 1.0,
+        "recall": 0.69,
+        "tp": 207,
+        "fp": 0,
+        "fn": 93,
+        "map50": 1.0,
+        "map50_95": 0.9626237623762377,
+        "per_class": {
+          "car": {
+            "ap50": 1.0,
+            "ap50_95": 0.9252475247524753,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 300,
+        "misses": 0,
+        "false_positives": 0,
+        "id_switches": 0,
+        "mota": 1.0,
+        "matched_idf1_proxy": 1.0,
+        "identity_matches": 300
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 0,
+      "detector_timing": {
+        "median_ms": 0.7440860003953276,
+        "p95_ms": 0.8269757000562095,
+        "fps": 1322.6710002743962
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.03146799963360536,
+        "p95_ms": 0.040323400253328125,
+        "fps": 29073.139583456967
+      }
+    },
+    {
+      "scenario": "low_light",
+      "input_width": 640,
+      "tracker": "high_only",
+      "detection": {
+        "precision": 1.0,
+        "recall": 0.69,
+        "tp": 207,
+        "fp": 0,
+        "fn": 93,
+        "map50": 1.0,
+        "map50_95": 1.0,
+        "per_class": {
+          "car": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 207,
+        "misses": 93,
+        "false_positives": 0,
+        "id_switches": 3,
+        "mota": 0.6799999999999999,
+        "matched_idf1_proxy": 0.41420118343195267,
+        "identity_matches": 105
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 0,
+        "right": 1
+      },
+      "count_absolute_error": 2,
+      "detector_timing": {
+        "median_ms": 2.2048339997127187,
+        "p95_ms": 2.2762952999073605,
+        "fps": 452.3858488155278
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.03016600021510385,
+        "p95_ms": 0.0332695507495373,
+        "fps": 44802.34546497742
+      }
+    },
+    {
+      "scenario": "low_light",
+      "input_width": 640,
+      "tracker": "two_stage",
+      "detection": {
+        "precision": 1.0,
+        "recall": 0.69,
+        "tp": 207,
+        "fp": 0,
+        "fn": 93,
+        "map50": 1.0,
+        "map50_95": 1.0,
+        "per_class": {
+          "car": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 300,
+        "misses": 0,
+        "false_positives": 0,
+        "id_switches": 0,
+        "mota": 1.0,
+        "matched_idf1_proxy": 1.0,
+        "identity_matches": 300
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 0,
+      "detector_timing": {
+        "median_ms": 2.2048339997127187,
+        "p95_ms": 2.2762952999073605,
+        "fps": 452.3858488155278
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.03162399980283226,
+        "p95_ms": 0.04009985000266166,
+        "fps": 28828.629359281444
+      }
+    },
+    {
+      "scenario": "occlusion",
+      "input_width": 160,
+      "tracker": "high_only",
+      "detection": {
+        "precision": 0.9827586206896551,
+        "recall": 0.95,
+        "tp": 285,
+        "fp": 5,
+        "fn": 15,
+        "map50": 0.9544033350703491,
+        "map50_95": 0.8481969775924961,
+        "per_class": {
+          "car": {
+            "ap50": 0.9088066701406983,
+            "ap50_95": 0.7963939551849922,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 0.9,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 290,
+        "misses": 15,
+        "false_positives": 5,
+        "id_switches": 1,
+        "mota": 0.9299999999999999,
+        "matched_idf1_proxy": 0.823728813559322,
+        "identity_matches": 243
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 1
+      },
+      "count_absolute_error": 1,
+      "detector_timing": {
+        "median_ms": 0.2726979996623413,
+        "p95_ms": 0.3111887500381271,
+        "fps": 3581.34018616522
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.03060649987673969,
+        "p95_ms": 0.035540299859349006,
+        "fps": 32184.80776109905
+      }
+    },
+    {
+      "scenario": "occlusion",
+      "input_width": 160,
+      "tracker": "two_stage",
+      "detection": {
+        "precision": 0.9827586206896551,
+        "recall": 0.95,
+        "tp": 285,
+        "fp": 5,
+        "fn": 15,
+        "map50": 0.9544033350703491,
+        "map50_95": 0.8481969775924961,
+        "per_class": {
+          "car": {
+            "ap50": 0.9088066701406983,
+            "ap50_95": 0.7963939551849922,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 0.9,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 290,
+        "misses": 15,
+        "false_positives": 5,
+        "id_switches": 1,
+        "mota": 0.9299999999999999,
+        "matched_idf1_proxy": 0.823728813559322,
+        "identity_matches": 243
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 1
+      },
+      "count_absolute_error": 1,
+      "detector_timing": {
+        "median_ms": 0.2726979996623413,
+        "p95_ms": 0.3111887500381271,
+        "fps": 3581.34018616522
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.03134850021524471,
+        "p95_ms": 0.037091750300532994,
+        "fps": 31516.412156749295
+      }
+    },
+    {
+      "scenario": "occlusion",
+      "input_width": 320,
+      "tracker": "high_only",
+      "detection": {
+        "precision": 0.976027397260274,
+        "recall": 0.95,
+        "tp": 285,
+        "fp": 7,
+        "fn": 15,
+        "map50": 0.9520936468646864,
+        "map50_95": 0.9080531890398342,
+        "per_class": {
+          "car": {
+            "ap50": 0.9041872937293729,
+            "ap50_95": 0.8161063780796685,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 292,
+        "misses": 15,
+        "false_positives": 7,
+        "id_switches": 1,
+        "mota": 0.9233333333333333,
+        "matched_idf1_proxy": 0.8209459459459459,
+        "identity_matches": 243
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 1
+      },
+      "count_absolute_error": 1,
+      "detector_timing": {
+        "median_ms": 0.714324500222574,
+        "p95_ms": 0.7498557502458425,
+        "fps": 1403.1158403899658
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.030767000225750962,
+        "p95_ms": 0.035572400383898604,
+        "fps": 31950.872275291447
+      }
+    },
+    {
+      "scenario": "occlusion",
+      "input_width": 320,
+      "tracker": "two_stage",
+      "detection": {
+        "precision": 0.976027397260274,
+        "recall": 0.95,
+        "tp": 285,
+        "fp": 7,
+        "fn": 15,
+        "map50": 0.9520936468646864,
+        "map50_95": 0.9080531890398342,
+        "per_class": {
+          "car": {
+            "ap50": 0.9041872937293729,
+            "ap50_95": 0.8161063780796685,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 292,
+        "misses": 15,
+        "false_positives": 7,
+        "id_switches": 1,
+        "mota": 0.9233333333333333,
+        "matched_idf1_proxy": 0.8209459459459459,
+        "identity_matches": 243
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 1
+      },
+      "count_absolute_error": 1,
+      "detector_timing": {
+        "median_ms": 0.714324500222574,
+        "p95_ms": 0.7498557502458425,
+        "fps": 1403.1158403899658
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.031272999876819085,
+        "p95_ms": 0.041455000155110604,
+        "fps": 30167.932794081033
+      }
+    },
+    {
+      "scenario": "occlusion",
+      "input_width": 640,
+      "tracker": "high_only",
+      "detection": {
+        "precision": 0.976027397260274,
+        "recall": 0.95,
+        "tp": 285,
+        "fp": 7,
+        "fn": 15,
+        "map50": 0.9520936468646864,
+        "map50_95": 0.9397844471947195,
+        "per_class": {
+          "car": {
+            "ap50": 0.9041872937293729,
+            "ap50_95": 0.8795688943894391,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 292,
+        "misses": 15,
+        "false_positives": 7,
+        "id_switches": 1,
+        "mota": 0.9233333333333333,
+        "matched_idf1_proxy": 0.8209459459459459,
+        "identity_matches": 243
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 1
+      },
+      "count_absolute_error": 1,
+      "detector_timing": {
+        "median_ms": 2.1481480002876197,
+        "p95_ms": 2.2555089503839554,
+        "fps": 462.77613853073416
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.03038199974980671,
+        "p95_ms": 0.03493340027489463,
+        "fps": 32151.91140354981
+      }
+    },
+    {
+      "scenario": "occlusion",
+      "input_width": 640,
+      "tracker": "two_stage",
+      "detection": {
+        "precision": 0.976027397260274,
+        "recall": 0.95,
+        "tp": 285,
+        "fp": 7,
+        "fn": 15,
+        "map50": 0.9520936468646864,
+        "map50_95": 0.9397844471947195,
+        "per_class": {
+          "car": {
+            "ap50": 0.9041872937293729,
+            "ap50_95": 0.8795688943894391,
+            "ground_truth": 200
+          },
+          "truck": {
+            "ap50": 1.0,
+            "ap50_95": 1.0,
+            "ground_truth": 100
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 300,
+        "predicted_observations": 292,
+        "misses": 15,
+        "false_positives": 7,
+        "id_switches": 1,
+        "mota": 0.9233333333333333,
+        "matched_idf1_proxy": 0.8209459459459459,
+        "identity_matches": 243
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 2
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 1
+      },
+      "count_absolute_error": 1,
+      "detector_timing": {
+        "median_ms": 2.1481480002876197,
+        "p95_ms": 2.2555089503839554,
+        "fps": 462.77613853073416
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.030987500394985545,
+        "p95_ms": 0.035582299733505324,
+        "fps": 31642.275237916234
+      }
+    },
+    {
+      "scenario": "crowded",
+      "input_width": 160,
+      "tracker": "high_only",
+      "detection": {
+        "precision": 0.9891304347826086,
+        "recall": 0.91,
+        "tp": 455,
+        "fp": 5,
+        "fn": 45,
+        "map50": 0.8996373660808553,
+        "map50_95": 0.7523305679759267,
+        "per_class": {
+          "car": {
+            "ap50": 0.9127009475141061,
+            "ap50_95": 0.765841584158416,
+            "ground_truth": 300
+          },
+          "truck": {
+            "ap50": 0.8865737846476045,
+            "ap50_95": 0.7388195517934373,
+            "ground_truth": 200
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 500,
+        "predicted_observations": 460,
+        "misses": 45,
+        "false_positives": 5,
+        "id_switches": 6,
+        "mota": 0.888,
+        "matched_idf1_proxy": 0.6645833333333333,
+        "identity_matches": 319
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 3
+      },
+      "count_observed": {
+        "left": 0,
+        "right": 2
+      },
+      "count_absolute_error": 2,
+      "detector_timing": {
+        "median_ms": 0.3070459997616126,
+        "p95_ms": 0.36286629988353525,
+        "fps": 3096.835059334166
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.053857500461163,
+        "p95_ms": 0.07185820059021353,
+        "fps": 19050.253410279616
+      }
+    },
+    {
+      "scenario": "crowded",
+      "input_width": 160,
+      "tracker": "two_stage",
+      "detection": {
+        "precision": 0.9891304347826086,
+        "recall": 0.91,
+        "tp": 455,
+        "fp": 5,
+        "fn": 45,
+        "map50": 0.8996373660808553,
+        "map50_95": 0.7523305679759267,
+        "per_class": {
+          "car": {
+            "ap50": 0.9127009475141061,
+            "ap50_95": 0.765841584158416,
+            "ground_truth": 300
+          },
+          "truck": {
+            "ap50": 0.8865737846476045,
+            "ap50_95": 0.7388195517934373,
+            "ground_truth": 200
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 500,
+        "predicted_observations": 460,
+        "misses": 45,
+        "false_positives": 5,
+        "id_switches": 6,
+        "mota": 0.888,
+        "matched_idf1_proxy": 0.6645833333333333,
+        "identity_matches": 319
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 3
+      },
+      "count_observed": {
+        "left": 0,
+        "right": 2
+      },
+      "count_absolute_error": 2,
+      "detector_timing": {
+        "median_ms": 0.3070459997616126,
+        "p95_ms": 0.36286629988353525,
+        "fps": 3096.835059334166
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.054653499319101684,
+        "p95_ms": 0.09378244935760441,
+        "fps": 15136.282544155418
+      }
+    },
+    {
+      "scenario": "crowded",
+      "input_width": 320,
+      "tracker": "high_only",
+      "detection": {
+        "precision": 0.9956616052060737,
+        "recall": 0.918,
+        "tp": 459,
+        "fp": 2,
+        "fn": 41,
+        "map50": 0.9082036775106083,
+        "map50_95": 0.8079021544097585,
+        "per_class": {
+          "car": {
+            "ap50": 0.9154172560113155,
+            "ap50_95": 0.787415770998855,
+            "ground_truth": 300
+          },
+          "truck": {
+            "ap50": 0.900990099009901,
+            "ap50_95": 0.8283885378206621,
+            "ground_truth": 200
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 500,
+        "predicted_observations": 461,
+        "misses": 41,
+        "false_positives": 2,
+        "id_switches": 5,
+        "mota": 0.904,
+        "matched_idf1_proxy": 0.7096774193548387,
+        "identity_matches": 341
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 3
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 1,
+      "detector_timing": {
+        "median_ms": 0.7541910003965313,
+        "p95_ms": 0.9148683004241319,
+        "fps": 1291.247096934504
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.05364250000639004,
+        "p95_ms": 0.07618705076311016,
+        "fps": 18663.481910426017
+      }
+    },
+    {
+      "scenario": "crowded",
+      "input_width": 320,
+      "tracker": "two_stage",
+      "detection": {
+        "precision": 0.9956616052060737,
+        "recall": 0.918,
+        "tp": 459,
+        "fp": 2,
+        "fn": 41,
+        "map50": 0.9082036775106083,
+        "map50_95": 0.8079021544097585,
+        "per_class": {
+          "car": {
+            "ap50": 0.9154172560113155,
+            "ap50_95": 0.787415770998855,
+            "ground_truth": 300
+          },
+          "truck": {
+            "ap50": 0.900990099009901,
+            "ap50_95": 0.8283885378206621,
+            "ground_truth": 200
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 500,
+        "predicted_observations": 461,
+        "misses": 41,
+        "false_positives": 2,
+        "id_switches": 5,
+        "mota": 0.904,
+        "matched_idf1_proxy": 0.7096774193548387,
+        "identity_matches": 341
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 3
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 1,
+      "detector_timing": {
+        "median_ms": 0.7541910003965313,
+        "p95_ms": 0.9148683004241319,
+        "fps": 1291.247096934504
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.05436850005935412,
+        "p95_ms": 0.06753459988431132,
+        "fps": 18935.187298426117
+      }
+    },
+    {
+      "scenario": "crowded",
+      "input_width": 640,
+      "tracker": "high_only",
+      "detection": {
+        "precision": 1.0,
+        "recall": 0.922,
+        "tp": 461,
+        "fp": 0,
+        "fn": 39,
+        "map50": 0.9158415841584159,
+        "map50_95": 0.8474925760293437,
+        "per_class": {
+          "car": {
+            "ap50": 0.9306930693069307,
+            "ap50_95": 0.8664085337105139,
+            "ground_truth": 300
+          },
+          "truck": {
+            "ap50": 0.900990099009901,
+            "ap50_95": 0.8285766183481735,
+            "ground_truth": 200
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 500,
+        "predicted_observations": 461,
+        "misses": 39,
+        "false_positives": 0,
+        "id_switches": 5,
+        "mota": 0.912,
+        "matched_idf1_proxy": 0.7096774193548387,
+        "identity_matches": 341
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 3
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 1,
+      "detector_timing": {
+        "median_ms": 2.217237999957433,
+        "p95_ms": 2.725857049472324,
+        "fps": 432.17854504918597
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.053767500048707006,
+        "p95_ms": 0.06447649989240745,
+        "fps": 19299.77706061875
+      }
+    },
+    {
+      "scenario": "crowded",
+      "input_width": 640,
+      "tracker": "two_stage",
+      "detection": {
+        "precision": 1.0,
+        "recall": 0.922,
+        "tp": 461,
+        "fp": 0,
+        "fn": 39,
+        "map50": 0.9158415841584159,
+        "map50_95": 0.8474925760293437,
+        "per_class": {
+          "car": {
+            "ap50": 0.9306930693069307,
+            "ap50_95": 0.8664085337105139,
+            "ground_truth": 300
+          },
+          "truck": {
+            "ap50": 0.900990099009901,
+            "ap50_95": 0.8285766183481735,
+            "ground_truth": 200
+          }
+        }
+      },
+      "tracking": {
+        "gt_observations": 500,
+        "predicted_observations": 461,
+        "misses": 39,
+        "false_positives": 0,
+        "id_switches": 5,
+        "mota": 0.912,
+        "matched_idf1_proxy": 0.7096774193548387,
+        "identity_matches": 341
+      },
+      "count_expected": {
+        "left": 1,
+        "right": 3
+      },
+      "count_observed": {
+        "left": 1,
+        "right": 2
+      },
+      "count_absolute_error": 1,
+      "detector_timing": {
+        "median_ms": 2.217237999957433,
+        "p95_ms": 2.725857049472324,
+        "fps": 432.17854504918597
+      },
+      "tracker_and_count_timing": {
+        "median_ms": 0.054047499816078926,
+        "p95_ms": 0.07465205007974873,
+        "fps": 17997.517058620866
+      }
+    }
+  ]
+}

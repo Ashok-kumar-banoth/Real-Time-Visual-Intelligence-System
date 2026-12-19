@@ -1,0 +1,29 @@
+name: vision-ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m trafficcv.benchmark --output results/local_ci.json
+      - run: python -m trafficcv.verify results/linux_synthetic.json results/local_ci.json
+      - run: python -m trafficcv.video --scenario low_light --output demo/traffic.avi --summary demo/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ matrix.os }}-${{ matrix.python }}
+          path: |
+            results/local_ci.json
+            demo/summary.json
