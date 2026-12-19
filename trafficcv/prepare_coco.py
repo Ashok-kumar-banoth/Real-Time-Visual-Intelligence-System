@@ -1,5 +1,5 @@
 """Prepare a small deterministic COCO val2017 subset from local annotations.
-Only CC BY 2.0 entries, no annotated people, no vehicle crowd/ignore regions.
+Only CC BY 2.0 and CC BY-SA 2.0 entries, no annotated people, no vehicle crowd/ignore regions.
 Downloads individual images only if explicitly requested; never commits images.
 """
 import argparse,json,random,urllib.request
@@ -15,7 +15,7 @@ def select(data,positives,negatives,seed):
     positive=[]; negative=[]
     for im in data["images"]:
         license=licenses.get(im["license"],{})
-        if license.get("name")!="Attribution License" or "creativecommons.org/licenses/by/2.0" not in license.get("url",""): continue
+        if not any(u in license.get("url", "") for u in ("creativecommons.org/licenses/by/2.0/", "creativecommons.org/licenses/by-sa/2.0/")): continue
         ann=by_image[im["id"]]
         if any(a["category_id"]==1 for a in ann): continue
         v=[a for a in ann if a["category_id"] in CATEGORIES]
@@ -28,7 +28,7 @@ def select(data,positives,negatives,seed):
         (positive if boxes else negative).append((im,license,boxes))
     rng=random.Random(seed)
     positive.sort(key=lambda r:r[0]["id"]); negative.sort(key=lambda r:r[0]["id"])
-    if len(positive)<positives or len(negative)<negatives: raise ValueError("insufficient licensed images")
+    if len(positive)<positives or len(negative)<negatives: raise ValueError(f"Available eligible images: {len(positive)} positives, {len(negative)} negatives")
     return rng.sample(positive,positives)+rng.sample(negative,negatives)
 
 def main():
@@ -47,7 +47,7 @@ def main():
         name=Path(im["file_name"]).name
         if not name.endswith(".jpg"): raise ValueError("unexpected filename")
         target=images/name
-        url="https://images.cocodataset.org/val2017/"+name
+        url="https://s3.amazonaws.com/images.cocodataset.org/val2017/"+name
         if not target.exists():
             if a.images_dir:
                 import shutil

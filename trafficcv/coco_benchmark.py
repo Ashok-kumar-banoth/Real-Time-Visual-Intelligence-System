@@ -55,7 +55,14 @@ def run(manifest,cfg,weights,models,backend):
             for image,_ in data:
                 start=time.perf_counter(); preds.append(engine.detect(image)); times.append(time.perf_counter()-start)
             result.append({"detector":name,"size":size,"artifacts":artifact,"timing":timing(times),
-                           "metrics":detection_metrics(truth,preds)})
+                           "metrics":detection_metrics(truth,preds),
+                           "operating_points": {
+                               str(threshold): {
+                                   k: v for k, v in detection_metrics(truth, preds, operating=threshold).items()
+                                   if k in ("precision", "recall", "tp", "fp", "fn")
+                               }
+                               for threshold in (0.15, 0.25, 0.5)
+                           }})
     return {"manifest_sha256":sha(manifest),"images":len(data),"python":platform.python_version(),
             "platform":platform.platform(),"opencv":cv2.__version__,"numpy":np.__version__,"rows":result,
             "note":"custom 101-point class-macro AP, not official COCO evaluator; assumes exhaustive vehicle labels"}

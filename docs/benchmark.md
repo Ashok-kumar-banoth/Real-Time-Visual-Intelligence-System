@@ -18,7 +18,26 @@ Detection precision/recall at 0.5 confidence with class-gated IoU>=0.5 one-to-on
 | Occlusion | 1 | 1 | 1 | 1 |
 | Crowded | 5 | 5 | 1 | 1 |
 
-Low-light baseline counts left=0, right=1, expected left=1, right=2. Two-stage gets both directions correct. Occlusion and crowded scenes expose limitations of geometry-only tracking. Two-stage does not solve complete missed detection or merged segmentation. All 24 deterministic metric rows reproduced in a second independent local run, excluding timing. 27 tests pass with Python 3.12.16, OpenCV 4.11.0, SciPy 1.17.0 and NumPy 2.3.5. Real-model accuracy and inference timings are NOT measured yet.
+Low-light baseline counts left=0, right=1, expected left=1, right=2. Two-stage gets both directions correct. Occlusion and crowded scenes expose limitations of geometry-only tracking. Two-stage does not solve complete missed detection or merged segmentation. All 24 deterministic metric rows reproduced in a second independent local run, excluding timing. 27 tests pass with Python 3.12.16, OpenCV 4.11.0, SciPy 1.17.0 and NumPy 2.3.5. Windows Python 3.11.9 also passed 27 tests and reproduced all 24 quality rows (timings excluded). The low-light 100-frame demo recorded 104.92 FPS, left=1, right=2, mean ROI occupancy 1.95 and peak occupancy 3. The video contains no source pixels.
 
-## Real-model comparison (pending)
-See model_setup.md. Use exactly the same licensed validation images and annotations per model, fixed square sizes and common class mapping; optionally compare the same ONNX bytes via ORT. Record model checksums, manifest checksum, libraries, machine and timing. No tuning on this exploratory subset; larger separate held-out evaluation required before claiming generalization. No real tracking metrics until a separately annotated authorized video set exists. Do not report any actual traffic detection accuracy from the synthetic experiment.
+## Real-model comparison (Windows CPU, 19 Dec 2026)
+
+50 COCO val2017 images (40 vehicle-positive, 10 vehicle-negative), sampled deterministically at seed 42 after CC BY 2.0 / CC BY-SA 2.0 licence filtering, exclusion of annotated people and vehicle crowd/ignore regions. 163 labelled instances: 119 cars, 24 trucks, 14 motorcycles, 6 buses. Ground truth is COCO annotations, including potentially missing objects. Source images, license URLs and private manifest remain local. Official annotation ZIP SHA-256: 113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268. Manifest SHA-256: 09210c85dc6b510e01d925fc5a238c4ca6f55bfb18d17b3ba6e16be08d056b4c.
+
+Standard pretrained COCO YOLOv3 and YOLOv8n; no custom training. CPU (OpenCV one thread; ORT one intra/inter-op thread), Python 3.11.9, OpenCV 4.11.0, NumPy 2.3.5. Model files matched across runtimes by SHA-256. Each configuration uses the same 50 decoded images, five untimed warmup images, timing includes letterboxing, forward pass and postprocessing. Not video FPS. Operating precision/recall at IoU >= .5 and confidence >= .5; AP uses the detector output floor .05 and class-macro averaging, not the official COCO evaluator.
+
+| Detector/runtime | Input | Precision | Recall | mAP50 | mAP50:95 | Median ms | P95 ms | FPS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| yolov3-opencv | 416 | 0.7708 | 0.4540 | 0.5166 | 0.2891 | 2099.09 | 2551.51 | 0.484 |
+| yolov8-opencv | 416 | 0.8462 | 0.2025 | 0.3546 | 0.2240 | 246.60 | 340.16 | 4.445 |
+| yolov8-ort | 416 | 0.8462 | 0.2025 | 0.3546 | 0.2240 | 137.91 | 234.88 | 6.295 |
+| yolov3-opencv | 640 | 0.7815 | 0.5706 | 0.5966 | 0.3578 | 4562.82 | 5540.86 | 0.217 |
+| yolov8-opencv | 640 | 0.8462 | 0.2699 | 0.4126 | 0.2881 | 551.30 | 780.19 | 1.843 |
+| yolov8-ort | 640 | 0.8462 | 0.2699 | 0.4126 | 0.2881 | 284.25 | 546.22 | 2.983 |
+
+
+- Identical aggregate quality metrics and per-class AP across OpenCV and ORT for both ONNX exports. Throughput gains 1.42x at 416 and 1.62x at 640; median latency reductions 1.79x and 1.94x as ratios. These are paired sequential runs, not repeated randomized timing trials.
+- Against YOLOv3 OpenCV at the same 416 resolution, YOLOv8n ORT throughput was 12.99x higher but mAP50 lower (.355 vs .517). Do not attribute all gain to runtime or claim an accuracy-preserving model replacement.
+- Increasing input to 640 improves mAP50 for both models, at a throughput cost; motorcycle AP decreased for both. YOLOv3 640 leads on aggregate AP and recall. YOLOv8n ORT 416 gives the highest throughput (6.29 FPS), which remains below typical 30-FPS capture.
+- YOLOv8n 640 confidence .15/.25/.50 yields precision .558/.692/.846 and recall .442/.387/.270 respectively. Confidence thresholds are descriptive, not selected on an independent validation set. Class imbalance and six bus instances make per-class AP unstable.
+- Initial separate 416 run gave identical quality metrics; speed varied with CPU load. Full raw reports: results/windows_models_416.json and results/windows_models_comparison.json. Actual detector runs on Windows only, not a cross-platform real-model replication. No model training, real annotated video tracking metrics, selective face/plate anonymization rates or production-scale performance claims. Schematic rendering eliminates source pixels, not all location/movement privacy risks.
